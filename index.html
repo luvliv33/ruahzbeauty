@@ -12,6 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fbf6f0,#211a19);--card:light-dark(#fffdfa,#2c2322);--pink:light-dark(#f4dadb,#4a3234);--beige:light-dark(#eadcc9,#3a2f2a);--ink:light-dark(#3b2f2c,#f6ece4);--soft:light-dark(#7d6a63,#c9b6ab);--rose:light-dark(#b9777b,#e3a9ad);--line:light-dark(#eadfd3,#43363333)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","PingFang SC","Hiragino Sans","Noto Sans SC","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:480px;margin:0 auto;padding:0 20px}
@@ -214,8 +215,9 @@ section{padding:28px 0 4px}
 <div class="modal" id="wcModal" hidden role="dialog" aria-modal="true" aria-labelledby="wcT">
   <div class="sheet">
     <h3 id="wcT">WeChat 微信</h3>
-    <p>打开微信 → 扫一扫，或搜索微信号添加好友</p>
+    <p>复制微信号，在微信中搜索添加好友，或用另一部手机扫码</p>
     <img id="wcQr" alt="WeChat QR" hidden>
+    <p style="font-size:13px;margin:10px 0 0">在本手机上：长按二维码保存图片 → 微信「扫一扫」→ 右上角「相册」选择图片</p>
     <p class="id">微信号: <span id="wcId"></span></p>
     <button type="button" class="pri" id="wcCopy">复制微信号</button><button type="button" id="wcClose">关闭</button>
   </div>
@@ -235,8 +237,8 @@ footer p{margin:0}
 <script>
 {
 const CONTACT={
-  wechat:{id:"",qr:""},   /* 위챗 ID와 QR 이미지 파일명(예: "wechat-qr.png")을 넣으면 中文 화면 맨 위에 위챗이 나와요 */
-  line:""                 /* 라인 공식계정 친구추가 링크(예: "https://lin.ee/xxxx")를 넣으면 日本語 화면 맨 위에 라인이 나와요 */
+  wechat:{id:"ruahzbeauty",qr:"wechat-qr.jpg"},   /* 위챗 ID와 QR 이미지 파일명(예: "wechat-qr.png")을 넣으면 中文 화면 맨 위에 위챗이 나와요 */
+  line:"https://lin.ee/SJUdoC0"  /* 라인 공식계정 친구추가 링크(예: "https://lin.ee/xxxx")를 넣으면 日本語 화면 맨 위에 라인이 나와요 */
 };
 const T={
 "협업 제안":["Collaborations","合作洽谈","コラボのご提案"],
