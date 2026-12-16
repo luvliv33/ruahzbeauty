@@ -38,15 +38,21 @@ section{padding:28px 0 4px}
 .lang button{font:600 11px/1 Pretendard,"PingFang SC","Hiragino Sans",sans-serif;letter-spacing:.04em;color:var(--rose);background:#ffffffb3;border:1px solid #d8bf9f;border-radius:999px;padding:7px 10px;min-height:30px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
 .lang button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.collab{font:600 14px/1 Pretendard,"PingFang SC","Hiragino Sans",sans-serif;min-height:40px;padding:0 20px;border-radius:999px;border:1px solid var(--rose);background:var(--card);color:var(--rose);cursor:pointer;margin:4px 0 2px}
+.collab:hover{background:var(--rose);color:#fff}
+.collab:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.intl{margin:14px auto 0;max-width:330px;font-size:15px;font-weight:600;color:var(--ink);line-height:1.5}
 .motto{font:italic 500 18px/1.4 "Cormorant Garamond",serif;color:var(--rose);margin:16px 0 0}
 </style>
 <header class="hero">
   <nav class="lang" aria-label="Language"><button type="button" data-l="ko" aria-pressed="true" data-goatcounter-click="lang-ko">한국어</button><button type="button" data-l="en" aria-pressed="false" data-goatcounter-click="lang-en">ENGLISH</button><button type="button" data-l="zh" aria-pressed="false" data-goatcounter-click="lang-zh">中文</button><button type="button" data-l="ja" aria-pressed="false" data-goatcounter-click="lang-ja">日本語</button></nav>
   <div class="wrap">
     <div class="arch"><img src="portrait2.webp" alt="루아즈뷰티 대표원장" width="720" height="960"><div class="ov"><h1 class="logo">RUAHZ BEAUTY</h1></div></div>
+    <button type="button" class="collab" id="cbOpen" data-goatcounter-click="collab" data-goatcounter-title="협업 제안">협업 제안</button>
     <p class="since">since 2019</p>
     <p class="kr">1:1 프라이빗 래쉬 &amp; PMU</p>
-    <p class="tags">속눈썹펌 · 속눈썹연장 · 입술반영구 · 왁싱 · 아카데미</p>
+    <p class="tags">입술 · 눈썹 반영구 · 속눈썹펌 · 속눈썹연장 · 아카데미</p>
+    <p class="intl" hidden></p>
     <p class="motto">Every detail, refined by touch.</p>
   </div>
 </header>
@@ -128,6 +134,9 @@ section{padding:28px 0 4px}
 .menu li span{color:var(--soft);font-size:13px;line-height:1.4;display:block}
 .menu li.wide{grid-column:1/-1;background:var(--pink)}
 .menu li.full{grid-column:1/-1}
+.menu li.soon{background:transparent;border:1px dashed var(--rose);padding:0}
+.menu li.soon a{display:block;padding:12px 14px}
+.menu li.soon em{display:inline-block;font:600 10px/1 Pretendard,sans-serif;letter-spacing:.08em;color:#fff;background:var(--rose);border-radius:999px;padding:4px 8px;margin-bottom:6px;font-style:normal}
 </style>
 <section class="menu" aria-labelledby="h-menu">
   <div class="wrap">
@@ -189,8 +198,19 @@ section{padding:28px 0 4px}
 .sheet img{width:100%;max-width:220px;aspect-ratio:1;object-fit:contain;border-radius:12px;background:#fff}
 .sheet .id{margin:12px 0 0;font-weight:600;font-size:16px}
 .sheet button{font:600 15px/1 Pretendard,"PingFang SC",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rose);background:var(--card);color:var(--rose);margin:12px 4px 0;cursor:pointer}
+.sheet a.go{display:block;min-height:46px;line-height:46px;border-radius:999px;border:1px solid var(--rose);color:var(--rose);font-weight:600;margin-top:10px}
+.sheet a.go.pri{background:var(--rose);color:#fff}
 .sheet button.pri{background:var(--rose);color:#fff}
 </style>
+<div class="modal" id="cbModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbT">
+  <div class="sheet">
+    <h3 id="cbT">협업 제안</h3>
+    <p class="cbd">브랜드 · 인플루언서 협업, 제휴 문의는 편한 방법으로 보내주세요</p>
+    <a class="go pri" href="https://ig.me/m/ruahz_b" data-goatcounter-click="collab-dm" data-goatcounter-title="협업-인스타DM">인스타그램 DM</a>
+    <a class="go" href="http://pf.kakao.com/_gJATb" data-goatcounter-click="collab-kakao" data-goatcounter-title="협업-카카오톡">카카오톡 채널</a>
+    <button type="button" id="cbClose">닫기</button>
+  </div>
+</div>
 <div class="modal" id="wcModal" hidden role="dialog" aria-modal="true" aria-labelledby="wcT">
   <div class="sheet">
     <h3 id="wcT">WeChat 微信</h3>
@@ -219,12 +239,16 @@ const CONTACT={
   line:""                 /* 라인 공식계정 친구추가 링크(예: "https://lin.ee/xxxx")를 넣으면 日本語 화면 맨 위에 라인이 나와요 */
 };
 const T={
+"협업 제안":["Collaborations","合作洽谈","コラボのご提案"],
+"브랜드 · 인플루언서 협업, 제휴 문의는 편한 방법으로 보내주세요":["For brand, influencer or partnership proposals, reach us however suits you","品牌、博主合作及商务洽谈，请选择方便的方式联系我们","ブランド・インフルエンサーとのコラボや提携のご相談は、お好きな方法でどうぞ"],
+"인스타그램 DM":["Instagram DM","Instagram 私信","Instagram DM"],
+"닫기":["Close","关闭","閉じる"],
 "예약 · 상담":["Booking · Inquiries","预约 · 咨询","予約 · お問い合わせ"],
 "채널 모음":["Our channels","官方渠道","公式チャンネル"],
 "시그니처 메뉴":["Signature menu","招牌项目","シグネチャーメニュー"],
 "영업시간":["Opening hours","营业时间","営業時間"],
 "1:1 프라이빗 래쉬 &amp; PMU":["1:1 Private Lash &amp; PMU Studio","一对一私人睫毛 &amp; 半永久工作室","1対1 プライベート まつげ &amp; アートメイク"],
-"속눈썹펌 · 속눈썹연장 · 입술반영구 · 왁싱 · 아카데미":["Lash Perm · Lash Extensions · Lip PMU · Waxing · Academy","睫毛烫 · 嫁接睫毛 · 半永久唇妆 · 蜜蜡修型 · 学院","まつげパーマ · マツエク · リップアートメイク · ワックス · アカデミー"],
+"입술 · 눈썹 반영구 · 속눈썹펌 · 속눈썹연장 · 아카데미":["Lip &amp; Brow PMU · Lash Perm · Lash Extensions · Academy","半永久唇妆 · 半永久眉 · 睫毛烫 · 嫁接睫毛 · 学院","リップ・眉アートメイク · まつげパーマ · マツエク · アカデミー"],
 "브로우왁싱":["Brow Waxing","眉部蜜蜡修型","眉毛ワックス"],
 "앉아서 하는 프리미엄 청담 디자인왁싱 &amp; 메이크업":["Premium Cheongdam-style design waxing &amp; makeup — done seated","坐着完成的高端清潭洞设计蜜蜡 &amp; 妆容","座ったまま受けられる、プレミアム清潭デザインワックス &amp; メイク"],
 "예약·상담은 네이버 예약이나 카카오톡 채널로 편하게 문의해 주세요":["Book via WhatsApp, KakaoTalk or Naver — whichever is easiest for you","可通过 WhatsApp、KakaoTalk 或 Naver 轻松预约咨询","WhatsApp・カカオトーク・NAVERからお気軽にご予約ください"],
@@ -251,6 +275,8 @@ const T={
 "유지력 7주 이상 보장 틴팅펌":["Tinted perm with 7+ weeks of hold, guaranteed","保证维持7周以上的染色睫毛烫","7週間以上の持続を保証するティントパーマ"],
 "소프트캣래쉬 [펌 &amp; 연장]":["Soft Cat Lash [Perm &amp; Extensions]","柔美猫眼睫 [烫睫 &amp; 嫁接]","ソフトキャットラッシュ［パーマ &amp; エクステ］"],
 "유지력 5주 보장":["5 weeks of hold, guaranteed","保证维持5周","5週間の持続を保証"],
+"LED 연장":["LED Lash Extensions","LED 嫁接睫毛","LEDまつげエクステ"],
+"곧 오픈 · 사전 알림은 카카오톡으로":["Opening soon · Get notified via KakaoTalk","即将推出 · 可通过 KakaoTalk 预约提醒","近日オープン · カカオトークで事前案内"],
 "체리 립블러쉬":["Cherry Lip Blush","樱桃柔光唇","チェリー リップブラッシュ"],
 "쨍한 색감이 아닌, 내 피부와 이미지에 딱 맞는 맞춤 컬러링":["Not a loud shade — custom coloring made for your skin and image","不是艳丽的颜色，而是贴合你肤色与气质的定制色彩","派手な色ではなく、肌とイメージにぴったりのオーダーメイドカラー"],
 "동안눈썹":["Youthful Brows","逆龄眉","若見え眉"],
@@ -274,8 +300,9 @@ const T={
 const L=["ko","en","zh","ja"],HL=["ko","en","zh-Hans","ja"];
 const TITLE=["RUAHZ BEAUTY 채널 모음","RUAHZ BEAUTY · Channels","RUAHZ BEAUTY · 官方渠道","RUAHZ BEAUTY · 公式チャンネル"];
 const ALT=["루아즈뷰티 대표원장","RUAHZ BEAUTY director","RUAHZ BEAUTY 院长","RUAHZ BEAUTY 代表"];
+const INTL=["","Premium K-beauty design, from Cheongdam to you","来自清潭洞的高端韩式美妆设计","清潭洞仕込みのプレミアムK-ビューティーデザイン"];
 const WA=["Hi, I'd like to book an appointment at RUAHZ BEAUTY.","Hi, I'd like to book an appointment at RUAHZ BEAUTY.","您好，我想预约 RUAHZ BEAUTY。","こんにちは。RUAHZ BEAUTYの予約をお願いしたいです。"];
-const els=[...document.querySelectorAll('h2,.kr,.tags,.note,.btn b,.btn small,.menu b,.menu span,.acad p,dt,dd,footer q,footer p')];
+const els=[...document.querySelectorAll('h2,.kr,.tags,.note,.collab,#cbT,.cbd,.go,#cbClose,.btn b,.btn small,.menu b,.menu span,.acad p,dt,dd,footer q,footer p')];
 els.forEach(e=>e.dataset.ko=e.innerHTML.trim());
 const wa=document.querySelector('[data-ch=whatsapp]'),waHome=wa.parentNode,waNext=wa.nextSibling,book=document.querySelector('#h-book');
 const wc=document.querySelector('[data-ch=wechat]'),ln=document.querySelector('[data-ch=line]'),md=document.getElementById('wcModal');
@@ -289,10 +316,17 @@ document.getElementById('wcClose').addEventListener('click',closeM);
 md.addEventListener('click',e=>{if(e.target===md)closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!md.hidden)closeM()});
 document.getElementById('wcCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(CONTACT.wechat.id);e.target.textContent='已复制 ✓'}catch(_){e.target.textContent=CONTACT.wechat.id}});
+const cb=document.getElementById('cbModal'),cbO=document.getElementById('cbOpen');
+cbO.addEventListener('click',()=>{cb.hidden=false;document.getElementById('cbClose').focus()});
+const closeC=()=>{cb.hidden=true;cbO.focus()};
+document.getElementById('cbClose').addEventListener('click',closeC);
+cb.addEventListener('click',e=>{if(e.target===cb)closeC()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cb.hidden)closeC()});
 const img=document.querySelector('.arch img'),btns=[...document.querySelectorAll('.lang button')];
 function set(l){
   let i=L.indexOf(l);if(i<0)i=0;
   els.forEach(e=>{const k=e.dataset.ko,t=T[k];e.innerHTML=i&&t?t[i-1]:k});
+  const it=document.querySelector('.intl');it.textContent=INTL[i];it.hidden=!i;
   document.documentElement.lang=HL[i];document.title=TITLE[i];img.alt=ALT[i];
   wa.href='https://wa.me/821032545597?text='+encodeURIComponent(WA[i]);
   const hasWc=!!(CONTACT.wechat.id||CONTACT.wechat.qr),hasLine=!!CONTACT.line;
